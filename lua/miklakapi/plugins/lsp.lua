@@ -38,11 +38,25 @@ local function read_lsp_exclude_patterns()
     return patterns
 end
 
+local mason_servers = {
+    "lua_ls",
+    "vtsls",
+    "vue_ls",
+    "eslint",
+    "cssls",
+    "intelephense",
+    "gopls",
+    "pyright",
+    "bashls",
+    "typos_lsp",
+}
+
 local servers = {
     "lua_ls",
     "vtsls",
     "vue_ls",
     "eslint",
+    "oxlint",
     "cssls",
     "intelephense",
     "gopls",
@@ -66,7 +80,7 @@ return {
         },
         config = function()
             require("mason-lspconfig").setup({
-                ensure_installed = servers,
+                ensure_installed = mason_servers,
             })
         end,
     },
@@ -171,6 +185,10 @@ return {
                     },
                     format = false,
                 },
+            })
+
+            vim.lsp.config("oxlint", {
+                capabilities = capabilities,
             })
 
             vim.lsp.config("cssls", {
