@@ -75,3 +75,44 @@ vim.api.nvim_create_user_command("Download", function()
 end, {
     desc = "Copy current file to ~/Downloads",
 })
+
+local function copy_files_to_clipboard()
+    local current_dir = vim.fn.expand("%:p:h")
+
+    if current_dir == "" or vim.fn.isdirectory(current_dir) == 0 then
+        vim.notify("Current directory not found.", vim.log.levels.ERROR)
+        return
+    end
+
+    local files = vim.fn.glob(current_dir .. "/*", false, true)
+
+    local output = {}
+
+    for _, path in ipairs(files) do
+        if vim.fn.filereadable(path) == 1 then
+            local filename = vim.fn.fnamemodify(path, ":t")
+
+            table.insert(output, "===== " .. filename .. " =====")
+
+            local content = vim.fn.readfile(path)
+            vim.list_extend(output, content)
+
+            table.insert(output, "")
+        end
+    end
+
+    if #output == 0 then
+        vim.notify("No files found in current directory.", vim.log.levels.WARN)
+        return
+    end
+
+    vim.fn.setreg("+", table.concat(output, "\n"))
+
+    vim.notify("Copied all files from current directory to clipboard.", vim.log.levels.INFO)
+end
+
+vim.api.nvim_create_user_command("CopyFiles", function()
+    copy_files_to_clipboard()
+end, {
+    desc = "Copy all files from current directory to clipboard",
+})
