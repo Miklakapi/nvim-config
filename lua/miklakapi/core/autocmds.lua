@@ -9,6 +9,14 @@ local miklakapi_group = augroup("Miklakapi", {
     clear = true,
 })
 
+autocmd({ "FocusGained", "BufEnter" }, {
+    group = miklakapi_group,
+    desc = "Check for file changes made outside Neovim",
+    callback = function()
+        vim.cmd("checktime")
+    end,
+})
+
 local function lsp_keymap(buffer, mode, lhs, rhs, desc)
     vim.keymap.set(mode, lhs, rhs, {
         buffer = buffer,
