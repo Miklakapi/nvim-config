@@ -11,7 +11,7 @@ return {
         "markdown",
     },
 
-    build = "cd app && npm install",
+    build = "cd app && npm install --no-package-lock",
 
     init = function()
         vim.g.mkdp_auto_start = 0
