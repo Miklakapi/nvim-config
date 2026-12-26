@@ -92,7 +92,7 @@ keymap("x", "P", [["_dP]], {
 })
 
 keymap("n", "<C-f>", function()
-    vim.fn.jobstart({ "tmux", "new-window", "tmuxs" }, {
+    vim.fn.jobstart({ "tmux", "new-window", "tmk", "s" }, {
         detach = true,
     })
 end, {

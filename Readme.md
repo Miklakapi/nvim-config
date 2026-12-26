@@ -26,7 +26,7 @@ Most mappings are documented directly in `lua/miklakapi/core/keymaps.lua`.
 
 A few important behaviors:
 
-- `<C-f>` opens the `tmuxs` project picker in a new tmux window.
+- `<C-f>` opens the `tmk s` project picker in a new tmux window.
 - `<C-j>` and `<C-k>` move through quickfix items.
 - `<C-d>` and `<C-u>` scroll by a smaller fixed amount and keep the cursor centered.
 - `Y` yanks to the system clipboard.
@@ -36,12 +36,10 @@ A few important behaviors:
 
 This config is designed to work together with my dotfiles repository.
 
-The most visible integration is `<C-f>`, which opens the `tmuxs` project picker from the dotfiles setup.
-That means the full project-switching workflow depends on the global commands installed by:
+The most visible integration is `<C-f>`, which opens the project picker of [tmk](https://github.com/Miklakapi/tmk).
+The dotfiles install and configure it with:
 
-    ./run bin
-
-from the dotfiles repository.
+    ./run core
 
 ## Plugin groups
 
