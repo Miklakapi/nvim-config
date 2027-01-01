@@ -43,6 +43,7 @@ local mason_servers = {
     "vtsls",
     "vue_ls",
     "eslint",
+    "oxlint",
     "cssls",
     "intelephense",
     "gopls",
